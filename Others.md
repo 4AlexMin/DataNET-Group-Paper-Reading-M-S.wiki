@@ -1,1 +1,1 @@
-General articles
+General articles goes in this page.

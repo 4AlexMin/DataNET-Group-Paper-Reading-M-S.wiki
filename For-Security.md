@@ -1,10 +1,9 @@
 Paper reading records for topic-'Security'
 
 
-
-[S&P-2024-Buffle.pdf](https://arxiv.org/abs/2210.04688) 
 ## 2025-7-15
 ### Gong C, Yang Z, Bai Y, et al. Baffle: Hiding backdoors in offline reinforcement learning datasets[C]//2024 IEEE Symposium on Security and Privacy (SP). IEEE, 2024: 2086-2104.
+[S&P-2024-Buffle.pdf](https://arxiv.org/abs/2210.04688) 
 
 汇报人：刘柯兵
 
@@ -33,9 +32,10 @@ BAFFLE方法核心思想：目标：在无需访问环境或训练过程的前�
 RQ1中毒是否会影响无触发器下的智能体性能？实验：10%~40%中毒率；两种投毒方式（替换/追加）；9种算法；结论：中毒率升高 → 性能下降；10%替换中毒下，平均性能下降仅3.4%，可接受；推荐使用“替换”方案，更隐蔽。RQ2 后门效果评估：触发策略对比：一次性策略显著优于分布式策略；在3个机器人任务中，20步触发即使性能下降达63.2%、53.9%、64.7%；Carla任务下降47.4%，略低。原因：Carla触发器占比极小，较难激活。核心结论：离线 RL 数据集可被植入后门，现有算法无免疫力，后门在微调后仍持续
 未来方向：数据集完整性保护（哈希验证）、模型解释性分析（反事实解释）；开发针对离线 RL 的后门检测与移除技术；
 
-[CSS-2024-JudgeDeceiver.pdf](https://github.com/user-attachments/files/21341086/CSS-2024-JudgeDeceiver.pdf) 
+
 ## 2025-7-21
 ### Jiawen Shi, Zenghui Yuan, Yinuo Liu, Yue Huang, Pan Zhou, Lichao Sun, Neil Zhenqiang Gong
+[CSS-2024-JudgeDeceiver.pdf](https://github.com/user-attachments/files/21341086/CSS-2024-JudgeDeceiver.pdf) 
 
 汇报人：巫宜杭
 

@@ -3,7 +3,7 @@
 ---
 ## Flocking to Mastodon: Tracking the Great Twitter Migration (IMC23)
 
-### 2025-08-05
+**Date:** 2025-08-05
 
 **Presenter:** Shaojie Min
 
@@ -28,7 +28,7 @@ Understand why and how Twitter users migrated en masse to Mastodon after Elon Mu
 
 ## Fediverse Migrations: A Study of User Account Portability on the Mastodon Social Network (IMC24)
 
-### 2025-08-05
+**Date:** 2025-08-05
 
 **Presenter:** Shaojie Min
 

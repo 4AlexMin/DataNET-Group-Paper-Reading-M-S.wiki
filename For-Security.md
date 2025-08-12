@@ -85,6 +85,7 @@ RQ1中毒是否会影响无触发器下的智能体性能？实验：10%~40%中�
 ## 2025-8-12
 
 ### Paudel, P., Saeed, M. H., Auger, R., Wells, C., & Stringhini, G. (2024). Enabling contextual soft moderation on social media through contrastive textual deviation. In 33rd USENIX Security Symposium (USENIX Security 24).
+[usenixsecurity24-paudel-enabling.pdf](https://www.usenix.org/system/files/usenixsecurity24-paudel-enabling.pdf)
 
 汇报人：罗雅萧
 

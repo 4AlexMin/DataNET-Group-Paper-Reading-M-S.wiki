@@ -81,3 +81,34 @@ RQ1中毒是否会影响无触发器下的智能体性能？实验：10%~40%中�
 
 5、贡献:
 首次针对深度学习模型架构（特别是 CNN 和 Transformer）与隐私泄露的关系进行了全面的实验分析，填补了该领域的研究空白。通过大量的实验证明，相比 CNN，Transformer 模型更容易受到各种隐私攻击，深入分析了激活函数、stem 层、LN 层等模型微观设计对隐私泄露的具体影响，为设计更安全的模型提供了有价值的指导。
+
+## 2025-8-12
+
+### Paudel, P., Saeed, M. H., Auger, R., Wells, C., & Stringhini, G. (2024). Enabling contextual soft moderation on social media through contrastive textual deviation. In 33rd USENIX Security Symposium (USENIX Security 24).
+
+汇报人：罗雅萧
+
+### 主要内容
+
+自动软审核系统（soft moderation system)无法确定帖子是否支持或反驳虚假声明，从而导致大量上下文误报。这限制了它们的有效性。本文建议将立场检测纳入现有的自动化软审核pipeline中，目的是排除上下文误报，并为应该收到警告的社交媒体内容提供更精确的建议。本文开发了一种称为对比文本偏差 （CTD） 的文本偏差任务，并表明当应用于软审核时，它的性能优于现有的立场检测方法。本工作将 CTD 集成到最先进的自动软审核系统 Lambretta 中，表明此方法可以将上下文误报从 20% 减少到 2.1%，为在社交媒体上部署可靠的自动软审核工具提供了另一个重要的基石。
+
+1. 核心挑战
+R1：细粒度（fine-grained）claim 检测能力不足
+R2：缺乏“claim 不变性”，即在新 claim 上泛化能力差
+R3：缺少对比性上下文意识（contrastive context awareness）
+
+2. 方法：Contrastive Textual Deviation (CTD)
+思路：把立场检测（stance detection）改造成“文本偏差检测”（textual deviation detection）任务
+三元组结构（Triplet）：
+    1. Consensus statement（权威共识陈述）——已被证实的事实
+    2. Supporting evidence（支持性证据）
+    3. Refuting evidence（反驳性证据）
+实现：
+使用大语言模型（FLAN-T5）做零样本（zero-shot）分类，输入三元组和待检测的帖子，判断 stance
+再通过行为微调（behavioral fine-tuning）提升性能
+
+3. 实验与结果
+数据集：Twitter、Reddit 多主题数据（COVID-19、气候变化、选举否认等）
+结果：
+CTD（fine-tuned）在所有数据集上 F1-score 高于 BERT、MT-DNN、POLITICS 等baselines
+与 Lambretta 系统集成后，将语境性误判率从 20% 降到 2.1%，几乎不增加漏检率

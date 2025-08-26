@@ -1,4 +1,6 @@
 General articles goes in this page.
+# 2025.8.26
+[www-2025-SATKGC.pdf](https://github.com/user-attachments/files/21983756/www-2025-SATKGC.pdf)
 
 ## Subgraph-Aware Training of Language Models for Knowledge Graph Completion Using Structure-Aware Contrastive Learning
 ### WWW'25

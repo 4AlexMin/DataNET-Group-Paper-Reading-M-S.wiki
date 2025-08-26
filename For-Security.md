@@ -1,5 +1,6 @@
 Paper reading records for topic-'Security'
-
+# 2025.8.26
+[www-2025-SATKGC.pdf](https://github.com/user-attachments/files/21983749/www-2025-SATKGC.pdf)
 
 ## 2025-7-15
 ### Gong C, Yang Z, Bai Y, et al. Baffle: Hiding backdoors in offline reinforcement learning datasets[C]//2024 IEEE Symposium on Security and Privacy (SP). IEEE, 2024: 2086-2104.

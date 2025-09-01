@@ -43,3 +43,34 @@ General articles goes in this page.
 - 融入KG结构归纳偏置可显著提升PLMs的KGC性能
 - 子图感知采样与结构感知对比学习是核心改进点
 - SATKGC在大规模、归纳/ transduction 场景均适用
+
+# 2025.9.2
+## Siqi Lai, Weijia Zhang, and Hao Liu. 2023. A Preference-aware Meta-optimization Framework for Personalized Vehicle Energy Consumption Estimation. In Proceedings of the 29th ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD '23). Association for Computing Machinery, New York, NY, USA, 4346–4356. https://doi.org/10.1145/3580305.3599767
+[[text](url)](https://dl.acm.org/doi/10.1145/3580305.3599767)
+## 汇报人：赵鑫源
+
+
+## 整体概括：
+这篇论文提出了一种名为META-PEC的框架，旨在更准确地预测个性化车辆的能源消耗。它通过考虑驾驶员的驾驶偏好和不同行驶情境，利用元学习来实现快速适应和知识共享，从而提高预测精度。
+
+### 主要内容：
+
+1.  问题定义：传统的车辆能耗预测方法往往侧重于提取统计显著性因素，忽略了个性化驾驶行为的影响。因此，本文着重解决如何根据驾驶员的历史驾驶数据，结合当前行程的具体情况，进行更准确的个性化能耗预测的问题。
+
+2.  META-PEC框架：该框架主要包含四个模块：
+
+    驾驶偏好学习 (Driving Preference Learning)：** 通过分析驾驶员的历史轨迹数据，提取出隐藏在其中的时空偏好特征。
+    基于选择的驾驶行为预测 (Selection-based Driving Behavior Prediction)：** 结合目标路线的路况信息和驾驶员的驾驶偏好，预测驾驶员在特定路段上的驾驶行为模式。
+    能耗预测 (VEC Estimation)：** 综合考虑行程特征、统计驾驶行为特征、路况信息、驾驶偏好以及预测的驾驶行为，预测目标行程的能耗。
+    驾驶员特定的元优化 (Driver-specific Meta-optimization)：** 利用元学习的思想，学习全局可迁移的知识，并针对数据量较少的驾驶员进行快速模型适配，解决冷启动问题。
+
+3.  实验结果：在两个真实世界的数据集上进行了大量实验，结果表明，META-PEC框架在能耗预测方面优于其他基线方法。
+
+### 主要创新点：
+
+个性化建模：考虑了驾驶员的个性化驾驶偏好和不同行驶情境对能耗的影响，提高了预测精度。
+元学习应用：利用元学习框架，实现了跨驾驶员的知识共享和快速模型适配，解决了长尾驾驶员的数据稀疏问题。
+端到端学习：通过端到端的方式学习驾驶员的时空偏好特征，避免了手动特征工程的局限性。
+
+### 论文价值：
+该论文的研究成果对于燃油经济性行程规划和可持续城市交通系统政策制定等应用具有重要意义。更准确的能耗预测可以帮助驾驶员选择更节能的路线，同时为政府制定更合理的交通政策提供数据支持。

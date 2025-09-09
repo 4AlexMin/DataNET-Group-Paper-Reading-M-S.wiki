@@ -74,3 +74,36 @@ General articles goes in this page.
 
 ### 论文价值：
 该论文的研究成果对于燃油经济性行程规划和可持续城市交通系统政策制定等应用具有重要意义。更准确的能耗预测可以帮助驾驶员选择更节能的路线，同时为政府制定更合理的交通政策提供数据支持。
+
+#2025.9.9
+## Tian, L., Booth, E., Bailo, F., Droogan, J., and Rizoiu, M.-A. 2025. Before It’s Too Late: A State Space Model for the Early Prediction of Misinformation and Disinformation Engagement. *Proceedings of the ACM on Web Conference 2025*, 5244–5254.
+
+介绍人：闵少杰
+
+### 主要内容
+文章提出了一种新的状态空间模型（State Space Model, SSM）扩展方法 IC-Mamba，用于对社交媒体上虚假信息（misinformation）与虚假宣传（disinformation）的早期传播趋势预测。传统方法大多依赖语言模型或扩散模型，但存在两个局限：
+1. 无法很好处理不规则时间间隔的数据。
+2. 侧重于分类，而不是定量预测未来互动量。
+
+IC-Mamba 的创新点：
+- 时间感知转移机制：将状态更新公式改为$h_t = \exp(\Delta t \cdot \tilde{A}) , h_{t-1} + B x_t$从而适应不规则的时间间隔。
+- 多模态特征输入：融合文本内容、用户信息、时间编码（相对+绝对）以及历史互动量。
+- 两层级结构：
+    - 帖子级别（post-level）：预测单个帖子的互动趋势。
+    - 叙事级别（opinion-level）：将多个相关帖子聚合，预测整个虚假叙事的传播规模。
+- 预训练机制：在超过 178 万条帖子、1.53 亿条互动上进行预训练，结合互动预测损失与时间一致性损失。
+
+### Dilemmas & Improvements
+
+- 标注方式的局限：文章采用主题和叙事划分，而非逐帖的事实核查，因此“misinformation/disinformation”的定义是基于叙事归类而非真伪判定。
+- 数据依赖 CrowdTangle：该平台在 2024 年 8 月关闭，可能影响未来研究的可持续性。
+- 可解释性：虽然模型效果优异，但 $h_t$ 作为隐藏状态缺乏直观可解释性，实际平台部署可能需要更具有可解释性的框架。
+
+### Takeaways
+
+这篇文章展示了 如何把先进的 SSM 架构引入社交媒体虚假信息研究，在方法上做了两点关键贡献：
+
+1. 提出了处理不规则时间间隔的 SSM 扩展，解决了社交网络数据“时序区间不等长”的数据问题。
+2. 从单帖预测扩展到“叙事级别传播预测”，实现了更高层次的干预可能性。
+
+与以往仅做分类的研究不同，IC-Mamba 强调定量预测与前瞻性预警，能为平台和监管方争取提前干预的时间。

@@ -75,7 +75,7 @@ General articles goes in this page.
 ### 论文价值：
 该论文的研究成果对于燃油经济性行程规划和可持续城市交通系统政策制定等应用具有重要意义。更准确的能耗预测可以帮助驾驶员选择更节能的路线，同时为政府制定更合理的交通政策提供数据支持。
 
-#2025.9.9
+# 2025.9.9
 ## Tian, L., Booth, E., Bailo, F., Droogan, J., and Rizoiu, M.-A. 2025. Before It’s Too Late: A State Space Model for the Early Prediction of Misinformation and Disinformation Engagement. *Proceedings of the ACM on Web Conference 2025*, 5244–5254.
 
 介绍人：闵少杰

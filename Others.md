@@ -86,7 +86,7 @@ General articles goes in this page.
 2. 侧重于分类，而不是定量预测未来互动量。
 
 IC-Mamba 的创新点：
-- 时间感知转移机制：将状态更新公式改为$h_t = \exp(\Delta t \cdot \tilde{A}) , h_{t-1} + B x_t$从而适应不规则的时间间隔。
+- 时间感知转移机制：将状态更新公式改为 $h_t = \exp(\Delta t \cdot \tilde{A}) , h_{t-1} + B x_t$ 从而适应不规则的时间间隔。
 - 多模态特征输入：融合文本内容、用户信息、时间编码（相对+绝对）以及历史互动量。
 - 两层级结构：
     - 帖子级别（post-level）：预测单个帖子的互动趋势。

@@ -60,11 +60,11 @@ Investigate Mastodon's account portability (instance switching), a key feature f
 
 ---
 
-#Looking AT the Blue Skies of Bluesky
+# Looking AT the Blue Skies of Bluesky
 
 [IMC-blueSky.pdf](https://github.com/user-attachments/files/22489726/IMC-blueSky.pdf)
 
-###Yihang Wu
+### Yihang Wu
 
 # 文章简短总结
 ## 一、研究背景与目标

@@ -60,7 +60,7 @@ Investigate Mastodon's account portability (instance switching), a key feature f
 
 ---
 
-# Looking AT the Blue Skies of Bluesky
+# Looking AT the Blue Skies of Bluesky (IMC 24)
 
 [IMC-blueSky.pdf](https://github.com/user-attachments/files/22489726/IMC-blueSky.pdf)
 

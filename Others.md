@@ -107,3 +107,8 @@ IC-Mamba 的创新点：
 2. 从单帖预测扩展到“叙事级别传播预测”，实现了更高层次的干预可能性。
 
 与以往仅做Misinformation Detection的分类研究不同，IC-Mamba 强调前瞻性预警，为平台和监管方争取提前干预的时间。
+
+# 2025.916
+## Lenti, J., Aiello, L. M., Monti, C., & Morales, G. D. F. (2025, April). Causal modeling of climate activism on reddit. In Proceedings of the ACM on Web Conference 2025 (pp. 590-600).
+
+介绍人：罗雅萧

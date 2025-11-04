@@ -140,7 +140,7 @@ CTD（fine-tuned）在所有数据集上 F1-score 高于 BERT、MT-DNN、POLITIC
 
 ## 2025.11.4
 
-### *On the Detectability of ChatGPT Content: Benchmarking, Methodology, and Evaluation Through the Lens of Academic Writing*
+### *On the Detectability of ChatGPT Content: Benchmarking, Methodology, and Evaluation Through the Lens of Academic Writing* (CCS' 2024)
 
 汇报人：闵少杰
 

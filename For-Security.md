@@ -135,3 +135,48 @@ CTD（fine-tuned）在所有数据集上 F1-score 高于 BERT、MT-DNN、POLITIC
 关键防护特征与措施：所有创作者加入平台前均采取防护（远超非性内容创作者的 1/3），措施包括多平台分散运营、自我审查与算法语言规避（如 “OF” 代指 OnlyFans）、设置粉丝边界与屏蔽功能、身份隔离（区分工作与私人账号）、水印与互联网监测。
 核心结论与建议：现有仇恨骚扰框架需补充平台风险；性工作污名推动主动防护，推广所需曝光度加剧风险矛盾；平台信任度低。建议平台开发防录屏技术、承担拒付风险，落实数据可移植性，减少审查歧视。
 
+
+---
+
+## 2025.11.4
+
+### *On the Detectability of ChatGPT Content: Benchmarking, Methodology, and Evaluation Through the Lens of Academic Writing*
+
+汇报人：闵少杰
+
+#### **Motivation**
+
+* ChatGPT makes it easy to generate or polish academic writing.
+* Existing AI-text detectors often fail, especially when humans edit GPT output.
+* Universities and publishers need reliable methods to detect AI-generated academic text.
+
+
+#### **Main Content**
+
+* Constructed **GPABench2**, a benchmark dataset covering three realistic usage scenarios:
+  1. **GPT-written** (full generation)
+  2. **GPT-completed** (mixed human + GPT)
+  3. **GPT-polished** (human text edited by GPT, which is the hardest to detect)
+* Compared three classes of detectors:
+  * Statistical (perplexity-based)
+  * Fine-tuned LLMs (BERT/RoBERTa)
+  * Human detection (240+ participants)
+* Proposed **CheckGPT**:
+  * Frozen **RoBERTa** encoder for semantic representation
+  * **Bi-LSTM + attention + linear layer** as classifier (only classifier trained; RoBERTa not fine-tuned)
+  * Last linear layer can be lightly fine-tuned for cross-discipline adaptation
+  > _CheckGPT is basically a frozen RoBERTa with fine-tuning LSTM as classifier layer._
+
+#### **Takeaways**
+
+* Humans cannot reliably detect GPT academic writing (≈ 50%, equal to guessing).
+* Perplexity detectors fail on **GPT-polished** text.
+* Fine-tuning full LLMs is costly and still not robust.
+* **CheckGPT achieves superior performance** with low cost by:
+  * freezing RoBERTa,
+  * training only a lightweight LSTM classifier,
+  * adapting classifier via linear-probe fine-tuning across disciplines.
+
+> **Key insight:** Transferability of Detector MATTERS.
+
+---

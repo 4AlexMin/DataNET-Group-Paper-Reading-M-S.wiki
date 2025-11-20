@@ -180,3 +180,9 @@ CTD（fine-tuned）在所有数据集上 F1-score 高于 BERT、MT-DNN、POLITIC
 > **Key insight:** Transferability of Detector MATTERS.
 
 ---
+
+## SurrogatePrompt: Bypassing the Safety Filter of Text-to-Image Models via Substitution
+### CCS 2024 
+#### 巫宜杭
+
+来自浙江大学的研究团队提出SurrogatePrompt 框架，通过 “替换” 核心策略绕过文本到图像模型（以 Midjourney 为主要目标）的安全过滤器，生成包含成人内容、暴力场景及政治人物虚假有害图像的 NSFW 内容。该框架利用大语言模型（如 GPT-3.5） 和图像到文本（img2txt）模块实现攻击提示的自动化生成，在针对政治人物暴力场景提示中达成88% 的绕过成功率，血腥场景提示达成54.3% 的绕过成功率；研究还发现安全过滤器与图像生成模型在知识获取上存在差异（过滤器基于人类标注标准，生成模型基于海量数据自主学习），这是攻击成功的核心原因，且团队已向 Midjourney（2023 年 8 月 31 日）和 Stability AI（2024 年 3 月 25 日）报告漏洞，相关方已认可并着手强化安全措施。 

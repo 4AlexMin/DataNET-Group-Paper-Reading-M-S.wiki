@@ -134,3 +134,50 @@ RQ3：与气候行动积极分子的互动是否会影响一个人的“激活�
 - 数据来源：研究使用了来自Reddit的大规模纵向数据，时间跨度从2016年到2022年，共同建模了社会人口特征、极端天气事件经历、气候相关新闻曝光以及通过在线互动产生的社会影响等因素的作用。
 - 用户激活定义：当一名用户首次在六个主要的Reddit气候行动社群（包括“灭绝叛乱”、“地球罢工”和“未来星期五”）之一发帖时，便被定义为“激活”（activation）。研究总共获得了4.1k名已激活用户的数据，并选取了同样数量的未激活用户作为样本进行因果模型估计。
 - 时间划分：为了区分因果决定因素的时间尺度，研究将数据分为两个时期：短期（t_A前一周）和长期（t_A前一年到前五周）。
+
+---
+
+# 2025.12.2
+
+## Hans, A., Schwarzschild, A., Cherepanova, V., et al. 2024. Spotting LLMs with binoculars: zero-shot detection of machine-generated text. Proceedings of the 41st International Conference on Machine Learning (ICML'24), Vienna, Austria, 17519–17537.
+
+
+介绍人：闵少杰
+
+
+## 主要内容
+
+本文提出 **Binoculars**，一种无需训练、可跨模型泛化的 **零样本 LLM 文本检测方法**。核心思想：**LLM与LLM的token分布更接近，而人与LLM的分布差异更大**。
+
+方法构造两个指标：
+
+* **PPL**：文本对观察模型$M_1$的惊奇度(perplexity)
+* **X-PPL**：文本在“另一模型$M_2$的预测分布”下对$M_1$的惊奇度
+
+最终得分：
+
+$B(s)=\frac{\log PPL}{\log XPPL}$
+
+
+* **AIGT**：PPL ≈ X-PPL → $(B(s)\approx 1)$
+* **Human**：X-PPL ≫ PPL → $(B(s)\gg 1)$
+
+该比值在 prompt 缺失场景下仍能保持稳健，从而解决“Capybara Problem”（LLM输出因prompt遗失而具有高困惑度，误判为人类文本）。
+
+作者在多语言、多模型（GPT-4、LLaMA2、Falcon）、多领域上测试，表现显著优于DetectGPT、GPTZero等传统方法，且对非母语写作者更公平。
+
+
+## Dilemmas & Improvements
+
+* 弱资源语言性能下降。
+* 缺少可解释性指标。
+* 未覆盖更复杂的adversarial攻击。
+
+
+## Takeaways
+
+1. **通过 LLM–LLM分布一致性**实现的检测框架，比传统“单perplexity”方法更稳健、可跨模型泛化。
+2. **真正零样本**、单阈值即可部署，FPR 低（0.01%），适用于教育与平台治理。
+3. 为未来AIGT检测提供了一种 **简单但效果优秀的基础范式**。
+
+---

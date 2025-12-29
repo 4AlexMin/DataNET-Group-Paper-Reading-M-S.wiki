@@ -137,6 +137,35 @@ RQ3：与气候行动积极分子的互动是否会影响一个人的“激活�
 
 ---
 
+# 2025.11.11
+## Gao, C., Wang, Y., Wang, Z., Li, X., & Li, X. (2023, April). Pairwise-interactions-based bayesian inference of network structure from information cascades. In Proceedings of the ACM Web Conference 2023 (pp. 102-110).
+介绍人：罗雅萧
+
+### 主要内容
+提出了一种基于成对交互的贝叶斯推断方法（命名为 PBI），用于推断潜在的扩散网络结构。
+该方法衡量了不同级联（cascades）中每个候选成对交互的权重，并将其计入传染过程的似然函数中。此外，引入了针对候选边的**预剪枝（pre-pruning）**工作，以进一步提升推断效率。
+
+### 贡献
+- 为了生成传染过程的似然函数，研究中采用了“边”（edges）而非“传播速率”（transmission rates）来进行生存分析。
+- 通过衡量不同级联（cascades）中候选“成对交互”（pairwise interactions）的权重，并将其加入到基于边的似然函数中，以进一步提升推断性能。
+
+### 研究方法
+1. 预剪枝与初始网络构建 (Pre-pruning and Initial Network)
+- 候选边筛选： 使用高效的 DANI 算法 对所有候选边进行打分 
+- 构建初始网络 $G_0$： 选取得分最高的前 $H\%$ 的边作为初始候选集（通常规模为预期边数的 40 倍），以平衡准确性与效率
+- 连通性修正： 针对在预剪枝后可能出现的孤立节点或在特定级联中缺乏“父节点”（即在被感染前没有邻居被感染）的节点，系统会自动根据感染时间先后顺序（$t_j < t_i$）补充潜在的边，确保模型的可计算性
+2. 传染过程的似然建模 (Likelihood of Contagion Process)
+- 基础模型： 采用连续时间独立级联模型 (CIC)，假设节点间的感染过程相互独立，且潜伏时间遵循特定概率分布（如指数分布）
+- 基于“边”的生存分析： 与传统关注“传播速率”的方法不同，PBI 直接对边是否存在进行建模。利用生存函数（描述节点未被感染的概率）和危害函数（描述感染的瞬时速率）来构建似然函数
+3. 成对交互权重 (Pairwise-interactions Weights)
+- 权重衡量： 对于一个被感染的节点 $v_i$，它可能有多个潜在的“感染源”（父节点。PBI 会计算一个归一化权重，反映在所有候选父节点中，某一条边作为真实感染路径的相对可能性 
+- 似然增强： 这些权重被引入似然函数中，使得模型更倾向于选择那些在多个级联中都表现出高权重的边
+4. 贝叶斯推断与 MCMC 采样
+- 后验概率推导： 利用贝叶斯法则，结合厄多斯-雷尼 (Erdős-Rényi) 先验（假设每条边存在的概率相同）和上述改进的似然函数，计算网络结构的后验分布 $P(G|C)$
+- MCMC 采样： 采用 Metropolis-Hastings MCMC 算法 结合 TNT 采样器。在每次迭代中，算法会随机尝试增加或删除一条边，并根据接受率决定是否更新网络结构，最终收敛至最可能的真实网络。
+
+---
+
 # 2025.12.2
 
 ## Hans, A., Schwarzschild, A., Cherepanova, V., et al. 2024. Spotting LLMs with binoculars: zero-shot detection of machine-generated text. Proceedings of the 41st International Conference on Machine Learning (ICML'24), Vienna, Austria, 17519–17537.
@@ -183,7 +212,7 @@ $B(s)=\frac{\log PPL}{\log XPPL}$
 ---
 
 # 2025.12.9
-## In-Group Love, Out-Group Hate: A Framework to Measure Affective Polarization via Contentious Online Discussions
+## Nettasinghe, B., Rao, A., Jiang, B., Percus, A. G., & Lerman, K. (2025, April). In-Group Love, Out-Group Hate: A Framework to Measure Affective Polarization via Contentious Online Discussions. In Proceedings of the ACM on Web Conference 2025 (pp. 560-575).
 介绍人：罗雅萧
 ### 主要
 文章的核心目标是解决现有极化模型无法实时、稳健地量化情感动态（如对己方的喜爱和对异方的仇恨）的问题 。
@@ -210,3 +239,5 @@ $B(s)=\frac{\log PPL}{\log XPPL}$
 3. 实证验证 (Empirical Validation)
 - 数据来源：2020年间关于COVID-19的Twitter数据，并使用大语言模型对用户的政治倾向进行分类 
 - 模型校准：通过从真实社交媒体互动中估计出的参数校准模型，结果显示该模型能有效复现现实中党派立场分歧的演变轨迹
+
+---

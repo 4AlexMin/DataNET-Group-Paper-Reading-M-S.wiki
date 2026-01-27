@@ -280,12 +280,6 @@ CTD（fine-tuned）在所有数据集上 F1-score 高于 BERT、MT-DNN、POLITIC
 
 本文提出MoEcho攻击方案，针对混合专家（MoE）架构大语言模型（LLMs）和视觉语言模型（VLMs）的隐私漏洞，通过挖掘 CPU（缓存占用通道、页面换出 + 重载）和 GPU（性能计数器、TLB 驱逐 + 重载）上的四种新型架构侧信道，发起提示推断、响应重建、视觉推断和视觉重建四类攻击，在 DeepSeek-V2 Lite 等四种开源 MoE 模型上验证，实现99.8% 的医疗记录隐私输入推断成功率和92.8% 的 LLM 响应重建成功率，揭示了 MoE 动态路由导致的时空执行痕迹泄露风险，呼吁建立有效的安全防护机制。
 
-1. 研究背景与核心问题
-MoE 架构优势：混合专家（MoE）架构通过路由网络为输入 token 动态选择 Top-k 个专家模块激活，在保持模型精度的同时降低计算成本（如 DeepSeek-V2 Lite 激活 6/64 个专家，计算成本降低 85%），已广泛应用于 Gemini-1.5、Llama 4 等主流 LLM/VLM。
-隐私漏洞根源：MoE 的专家激活模式与输入语义强相关，导致执行过程中留下独特的时空痕迹（时间：专家执行时长差异；空间：内存访问模式），可被攻击者利用侧信道分析破解隐私。
-研究目标：提出 MoEcho 方案，挖掘 MoE 架构的侧信道攻击面，实现对用户输入（文本 / 图像）和模型输出的隐私破解。
-
-
 <html>
 <body>
 <!--StartFragment--><h4 style="color: rgb(0, 0, 0); font: 16px / 24px ui-sans-serif, system-ui, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;, &quot;Noto Color Emoji&quot;; font-size: 16px; font-weight: 400; line-height: 24px; text-align: start; white-space: normal; display: block; flex: 0 1 auto; flex-direction: row; justify-content: normal; align-items: normal; padding: 0px; margin: 0px; background: rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box; background-color: rgba(0, 0, 0, 0);">1. 研究背景与核心问题</h4><div style="color: rgb(0, 0, 0); font: 16px / 24px ui-sans-serif, system-ui, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;, &quot;Noto Color Emoji&quot;; font-size: 16px; font-weight: 400; line-height: 24px; text-align: start; white-space: normal; display: block; flex: 0 1 auto; flex-direction: row; justify-content: normal; align-items: normal; padding: 0px; margin: 0px; background: rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box; background-color: rgba(0, 0, 0, 0);"></div>

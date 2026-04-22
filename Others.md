@@ -241,3 +241,46 @@ $B(s)=\frac{\log PPL}{\log XPPL}$
 - 模型校准：通过从真实社交媒体互动中估计出的参数校准模型，结果显示该模型能有效复现现实中党派立场分歧的演变轨迹
 
 ---
+
+
+
+# 2026-4-6
+
+## DetectGPT: Zero-Shot Machine-Generated Text Detection using Probability Curvature  ￼
+
+Presenter：闵少杰
+
+### Motivation
+
+* LLM-generated text is increasingly fluent and hard for humans to distinguish from human-written text （mainly concerning academic writing).
+* Existing detectors either require supervised training (poor generalization) or rely on simple likelihood signals (limited accuracy).
+* Need a zero-shot, model-agnostic detection method that does not require labeled data or retraining for new models.
+
+### Main Content
+
+#### Key hypothesis:
+* LLM-generated text tends to lie in negative curvature regions of the model’s log-probability function (white-box, the main limitation).
+* Small perturbations (rephrasings) will decrease likelihood more for machine text than for human text.
+
+#### Method (DetectGPT):
+1. Generate multiple perturbed versions of a passage (via T5).
+2. Compute log-probabilities under the target model.
+3. Calculate perturbation discrepancy: original vs. perturbed likelihood.
+4. Use this score (normalized) to classify text as machine- or human-generated.
+
+#### Theoretical insight:
+
+> Perturbation discrepancy approximates the negative trace of the Hessian (curvature) of the log-probability function.
+
+#### Results
+
+*    Outperforms prior zero-shot methods (e.g., likelihood, rank, entropy).
+*    Achieves strong AUROC gains (e.g., ~0.95 vs. ~0.81 baseline).
+*    Robust across models, domains, and even partial paraphrasing.
+
+### Takeaways
+
+* Introduces a novel curvature-based signal for detecting AI-generated text.
+* Demonstrates that LLMs implicitly “watermark” themselves via probability landscape structure.
+* Zero-shot methods like DetectGPT generalize better than supervised detectors under distribution shift.
+* Limitations: requires access to model probabilities (white-box) and is computationally expensive.

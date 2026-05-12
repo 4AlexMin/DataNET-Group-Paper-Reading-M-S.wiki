@@ -250,35 +250,35 @@ $B(s)=\frac{\log PPL}{\log XPPL}$
 
 Presenter：闵少杰
 
-### Motivation
+## Motivation
 
 * LLM-generated text is increasingly fluent and hard for humans to distinguish from human-written text （mainly concerning academic writing).
 * Existing detectors either require supervised training (poor generalization) or rely on simple likelihood signals (limited accuracy).
 * Need a zero-shot, model-agnostic detection method that does not require labeled data or retraining for new models.
 
-### Main Content
+## Main Content
 
-#### Key hypothesis:
+### Key hypothesis:
 * LLM-generated text tends to lie in negative curvature regions of the model’s log-probability function (white-box, the main limitation).
 * Small perturbations (rephrasings) will decrease likelihood more for machine text than for human text.
 
-#### Method (DetectGPT):
+### Method (DetectGPT):
 1. Generate multiple perturbed versions of a passage (via T5).
 2. Compute log-probabilities under the target model.
 3. Calculate perturbation discrepancy: original vs. perturbed likelihood.
 4. Use this score (normalized) to classify text as machine- or human-generated.
 
-#### Theoretical insight:
+### Theoretical insight:
 
 > Perturbation discrepancy approximates the negative trace of the Hessian (curvature) of the log-probability function.
 
-#### Results
+### Results
 
 *    Outperforms prior zero-shot methods (e.g., likelihood, rank, entropy).
 *    Achieves strong AUROC gains (e.g., ~0.95 vs. ~0.81 baseline).
 *    Robust across models, domains, and even partial paraphrasing.
 
-### Takeaways
+## Takeaways
 
 * Introduces a novel curvature-based signal for detecting AI-generated text.
 * Demonstrates that LLMs implicitly “watermark” themselves via probability landscape structure.
@@ -287,22 +287,21 @@ Presenter：闵少杰
 
 
 
-# 2026-5-12
+# Fake News in Sheep's Clothing: Robust Fake News Detection Against LLM-Empowered Style Attacks
 
-## Fake News in Sheep's Clothing: Robust Fake News Detection Against LLM-Empowered Style Attacks
-
+2026-5-12
 汇报人：闵少杰
 
-### Motivation and Main Content
+## Motivation and Main Content
 
 The motivation behind this article is that the authors observed that fake news detections are vulnerable to style-based attacks, i.e., using mainstream media style to rewrite fake news and vice versa.
 
 Based on this observation, the author proposed a training paradigm to minimize the KL divergence between actual content and style-rewritten content and show that this model (SheepDog) outperforms.
 
-### Takeaways
+## Takeaways
 
 This paper feels “motivation-fair” and “solution-rational” to me. Maybe that is why it got accepted, because the solution is simple and feels less novel. Some limitations:
-**1.  Attack setting is narrow and stylized.**
+1. **Attack setting is narrow and stylized.**
 
 Modern LLM-generated misinformation can vary across:
 
@@ -312,28 +311,21 @@ Modern LLM-generated misinformation can vary across:
     - demographic targeting,
     - multilingual adaptation,
     - discourse structure.
+
 2. **Heavy dependence on GPT-generated augmentations**
 
 The framework relies extensively on GPT-3.5 for:
 
-    - adversarial generation,
-    - reframing generation,
-    - attribution pseudo-labels.
+- adversarial generation,
+- reframing generation,
+- attribution pseudo-labels.
 
-    This introduces several concerns:
+This introduces several concerns:
 
-        **(a) Reproducibility**
-
-        GPT APIs evolve over time and are nondeterministic despite low temperatures.
-
-        **(b) Distribution coupling**
-
-        The model may partially overfit to GPT-style paraphrasing artifacts.
-
-        **(c) Cost/scalability**
-
-        Generating multiple reframings and attribution labels for every training article could become expensive at scale.
+- **(a) Reproducibility**：GPT APIs evolve over time and are nondeterministic despite low temperatures.
+- **(b) Distribution coupling**：The model may partially overfit to GPT-style paraphrasing artifacts.
+- **(c) Cost/scalability**：Generating multiple reframings and attribution labels for every training article could become expensive at scale.
 
         The paper does not sufficiently discuss these operational tradeoffs.
 
-    ***In another word, the model is actually try to detect “GPT3.5 rewritten styles” rather than “fake news”***
+    ***In another word, the model is actually try to detect “GPT3.5 rewritten styles” rather than “fake news”.***

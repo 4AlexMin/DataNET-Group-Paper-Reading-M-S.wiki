@@ -305,12 +305,12 @@ This paper feels “motivation-fair” and “solution-rational” to me. Maybe 
 
 Modern LLM-generated misinformation can vary across:
 
-    - ideology,
-    - persuasion strategy,
-    - emotional framing,
-    - demographic targeting,
-    - multilingual adaptation,
-    - discourse structure.
+- ideology,
+- persuasion strategy,
+- emotional framing,
+- demographic targeting,
+- multilingual adaptation,
+- discourse structure.
 
 2. **Heavy dependence on GPT-generated augmentations**
 
@@ -326,6 +326,6 @@ This introduces several concerns:
 - **(b) Distribution coupling**：The model may partially overfit to GPT-style paraphrasing artifacts.
 - **(c) Cost/scalability**：Generating multiple reframings and attribution labels for every training article could become expensive at scale.
 
-        The paper does not sufficiently discuss these operational tradeoffs.
+The paper does not sufficiently discuss these operational tradeoffs.
 
-    ***In another word, the model is actually try to detect “GPT3.5 rewritten styles” rather than “fake news”.***
+***In another word, the model is actually try to detect “GPT3.5 rewritten styles” rather than “fake news”.***
